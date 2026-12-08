@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR" data-bs-theme="dark">
+<head th:replace="~{fragments/layout/head :: head('Sua reserva')}"></head>
+<body>
+<header th:replace="~{fragments/layout/navbar :: navbar}"></header>
+<main class="page-width">
+    <div class="page-intro">
+        <div class="breadcrumb-line"><a th:href="@{/}">A coleção</a><span>/</span>Sua reserva</div>
+        <p class="eyebrow">Um passo para o extraordinário</p><h1 class="page-title">Prepare sua próxima experiência.</h1>
+        <p class="subtle">Escolha o período e a forma de pagamento para a sua reserva de demonstração.</p>
+    </div>
+    <div class="checkout-grid">
+        <section class="panel" aria-labelledby="checkout-heading">
+            <h2 class="panel-title" id="checkout-heading">Detalhes da reserva</h2>
+            <form id="checkout-form" method="post" th:action="@{/payments/card}"
+                  th:data-card-action="@{/payments/card}" th:data-pix-action="@{/payments/pix}" th:data-daily-rate="${car.dailyRate}">
+                <input type="hidden" name="_csrf" th:value="${session.csrfToken}">
+                <input type="hidden" name="checkoutToken" th:value="${checkoutToken}">
+                <div class="field-block"><label for="days" class="field-label">Por quantos dias?</label>
+                    <input id="days" name="days" type="number" class="form-control" min="1" max="30" step="1" value="1" required aria-describedby="days-help">
+                    <p id="days-help" class="field-help">De 1 a 30 diárias. O total é confirmado pelo servidor.</p></div>
+                <fieldset class="payment-options"><legend>Como você prefere pagar?</legend>
+                    <label class="payment-option"><input type="radio" name="method" value="CREDIT_CARD" checked> Crédito</label>
+                    <label class="payment-option"><input type="radio" name="method" value="DEBIT_CARD"> Débito</label>
+                    <label class="payment-option"><input type="radio" name="method" value="PIX"> Pix</label>
+                </fieldset>
+                <section th:replace="~{fragments/payments/card-form :: cardForm}"></section>
+                <section id="pix-fields" hidden><div class="notice"><strong>QR Code + Pix Copia e Cola.</strong><br>
+                    Um código de teste será gerado na próxima etapa. A aprovação será simulada por você.</div></section>
+                <button class="button-gold pay-action" id="pay-button" type="submit">Confirmar pagamento de teste →</button>
+                <noscript><p class="field-help">Sem JavaScript, selecione crédito ou débito para o botão acima; para Pix, use o botão abaixo. O valor final aparece na próxima página.</p>
+                    <button class="button-outline pay-action" type="submit" th:formaction="@{/payments/pix}">Gerar Pix de teste</button></noscript>
+                <p class="fine-print">Ambiente de demonstração. Nenhuma cobrança real.</p>
+            </form>
+        </section>
+        <aside th:replace="~{fragments/checkout/summary :: summary(${car})}"></aside>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout/footer :: footer}"></footer>
+<script th:replace="~{fragments/layout/scripts :: scripts}"></script>
+</body>
+</html>

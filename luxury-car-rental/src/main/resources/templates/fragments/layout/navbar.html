@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head><title>Navegação</title></head>
+<body>
+<header th:fragment="navbar" class="site-header">
+    <nav class="page-width nav-inner" aria-label="Navegação principal">
+        <a class="brand" th:href="@{/}" aria-label="Luxury Cars, início">
+            <span class="brand-symbol" aria-hidden="true">L</span>
+            <span><span class="brand-name">LUXURY CARS</span><span class="brand-subtitle">DRIVE THE EXCEPTIONAL</span></span>
+        </a>
+        <div class="nav-links">
+            <a th:href="@{/#collection}">A coleção</a>
+            <a th:href="@{/#experience}">Como funciona</a>
+            <span class="demo-tag">AMBIENTE DEMO</span>
+        </div>
+    </nav>
+</header>
+</body>
+</html>

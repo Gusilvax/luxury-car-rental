@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR" data-bs-theme="dark">
+<head th:replace="~{fragments/layout/head :: head('Seu Pix')}"></head>
+<body>
+<header th:replace="~{fragments/layout/navbar :: navbar}"></header>
+<main class="page-width">
+    <div class="page-intro">
+        <div class="breadcrumb-line"><a th:href="@{/}">A coleção</a><span>/</span>Pagamento Pix</div>
+        <p class="eyebrow">Falta muito pouco</p><h1 class="page-title">Confirme sua reserva com Pix.</h1>
+        <p class="subtle"><span th:text="${car.brand + ' ' + car.model}">Seu carro</span> &nbsp; · &nbsp;
+            <strong th:text="'R$ ' + ${#numbers.formatDecimal(payment.amount, 1, 'POINT', 2, 'COMMA')}">Total</strong>
+            &nbsp; · &nbsp; Pagamento #<span th:text="${payment.id}">1</span></p>
+    </div>
+    <div class="panel"><section th:replace="~{fragments/payments/pix-view :: pixView(${payment})}"></section></div>
+</main>
+<footer th:replace="~{fragments/layout/footer :: footer}"></footer>
+<script th:replace="~{fragments/layout/scripts :: scripts}"></script>
+</body>
+</html>

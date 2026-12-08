@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head><title>Comportamentos da interface</title></head>
+<body>
+<script th:fragment="scripts">
+    'use strict';
+    (() => {
+        const checkout = document.getElementById('checkout-form');
+        if (checkout) {
+            const days = document.getElementById('days');
+            const total = document.getElementById('checkout-total');
+            const count = document.getElementById('day-count');
+            const card = document.getElementById('card-fields');
+            const pix = document.getElementById('pix-fields');
+            const submit = document.getElementById('pay-button');
+            const updateTotal = () => {
+                const number = Number(days.value);
+                const valid = Number.isInteger(number) && number >= 1 && number <= 30;
+                total.textContent = valid ? (Number(checkout.dataset.dailyRate) * number)
+                    .toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'}) : '—';
+                count.textContent = valid ? number + (number === 1 ? ' diária' : ' diárias') : '1 a 30 diárias';
+            };
+            const updateMethod = () => {
+                const isPix = checkout.querySelector('input[name="method"]:checked').value === 'PIX';
+                card.hidden = isPix;
+                pix.hidden = !isPix;
+                checkout.action = isPix ? checkout.dataset.pixAction : checkout.dataset.cardAction;
+                submit.textContent = isPix ? 'Gerar QR Code Pix →' : 'Confirmar pagamento de teste →';
+            };
+            days.addEventListener('input', updateTotal);
+            checkout.querySelectorAll('input[name="method"]').forEach(input => input.addEventListener('change', updateMethod));
+            checkout.addEventListener('submit', () => {submit.disabled = true; submit.textContent = 'Processando…';});
+            window.addEventListener('pageshow', () => {submit.disabled = false; updateMethod();});
+            updateTotal();
+            updateMethod();
+        }
+        const copy = document.getElementById('copy-pix');
+        if (copy) {
+            copy.addEventListener('click', async () => {
+                const input = document.getElementById('pix-code');
+                const status = document.getElementById('copy-status');
+                try {
+                    if (!navigator.clipboard) throw new Error('Clipboard indisponível');
+                    await navigator.clipboard.writeText(input.value);
+                    status.textContent = 'Código de demonstração copiado.';
+                } catch {
+                    input.focus();
+                    input.select();
+                    status.textContent = 'Código selecionado. Use Ctrl+C ou a opção Copiar do seu dispositivo.';
+                }
+            });
+        }
+    })();
+</script>
+</body>
+</html>

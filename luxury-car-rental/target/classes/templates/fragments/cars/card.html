@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head><title>Carro da coleção</title></head>
+<body>
+<article th:fragment="card(car, position)" class="car-card">
+    <div class="car-photo">
+        <img th:src="${car.imageUrl}" th:alt="${car.brand + ' ' + car.model + ' — imagem ilustrativa'}" loading="lazy" width="600" height="285">
+        <span class="availability">Disponível para alugar</span>
+        <span class="car-number" th:text="${#numbers.formatInteger(position, 2)}">01</span>
+    </div>
+    <div class="car-content">
+        <div class="car-brand" th:text="${car.brand}">Ferrari</div>
+        <h3 class="car-title" th:text="${car.model}">488 GTB</h3>
+        <div class="car-meta"><span th:text="${car.year}">2024</span> &nbsp; · &nbsp; COLEÇÃO EXCLUSIVA</div>
+        <div class="car-bottom">
+            <div><span class="rate" th:text="'R$ ' + ${#numbers.formatDecimal(car.dailyRate, 1, 'POINT', 2, 'COMMA')}">R$ 4.800,00</span>
+                <span class="rate-label">POR DIÁRIA</span></div>
+            <a class="button-outline" th:href="@{/checkout/{id}(id=${car.id})}" th:aria-label="'Alugar ' + ${car.brand + ' ' + car.model}">Alugar agora <span aria-hidden="true">↗</span></a>
+        </div>
+    </div>
+</article>
+</body>
+</html>

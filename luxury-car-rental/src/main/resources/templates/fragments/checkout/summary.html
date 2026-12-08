@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head><title>Resumo da reserva</title></head>
+<body>
+<aside th:fragment="summary(car)" class="summary" aria-label="Resumo da reserva">
+    <img class="summary-image" th:src="${car.imageUrl}" th:alt="${car.brand + ' ' + car.model + ' — imagem ilustrativa'}" width="500" height="220">
+    <div class="summary-body">
+        <div class="summary-brand" th:text="${car.brand}">Ferrari</div>
+        <h2 th:text="${car.model}">488 GTB</h2>
+        <div class="line-item"><span>Ano do modelo</span><span th:text="${car.year}">2024</span></div>
+        <div class="line-item"><span>Valor da diária</span><span th:text="'R$ ' + ${#numbers.formatDecimal(car.dailyRate, 1, 'POINT', 2, 'COMMA')}">R$ 4.800,00</span></div>
+        <div class="line-item"><span>Período</span><span id="day-count">1 diária</span></div>
+        <div class="line-item total-line"><span>Total</span><strong id="checkout-total" aria-live="polite" th:text="'R$ ' + ${#numbers.formatDecimal(car.dailyRate, 1, 'POINT', 2, 'COMMA')}">R$ 4.800,00</strong></div>
+        <p class="summary-note">A disponibilidade é confirmada na aprovação do pagamento. Um Pix pendente não reserva o veículo.</p>
+    </div>
+</aside>
+</body>
+</html>

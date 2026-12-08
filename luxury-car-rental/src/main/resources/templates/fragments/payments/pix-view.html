@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head><title>Pagamento com Pix</title></head>
+<body>
+<section th:fragment="pixView(payment)" aria-label="QR Code e Pix Copia e Cola">
+    <div class="pix-layout">
+        <div>
+            <div class="qr-wrap"><img class="qr-image" th:src="'data:image/png;base64,' + ${payment.qrCodeBase64}" alt="QR Code Pix de demonstração, sem valor financeiro" width="390" height="390"></div>
+            <p class="fine-print">QR Code de demonstração · chave fictícia</p>
+        </div>
+        <div>
+            <span class="pix-status">AGUARDANDO SIMULAÇÃO</span>
+            <h2 class="pix-title">Sua experiência está quase pronta.</h2>
+            <p class="subtle">Confira o QR Code ou copie o código de teste. Para concluir este fluxo, simule a aprovação abaixo.</p>
+            <label for="pix-code" class="field-label">Pix Copia e Cola</label>
+            <textarea id="pix-code" class="form-control pix-code" readonly spellcheck="false" th:text="${payment.pixCopyPaste}">Código Pix</textarea>
+            <div class="pix-actions"><button class="button-outline" id="copy-pix" type="button">Copiar código <span aria-hidden="true">⧉</span></button></div>
+            <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+            <form th:action="@{/payments/{id}/pix/confirm(id=${payment.id})}" method="post">
+                <input type="hidden" name="_csrf" th:value="${session.csrfToken}">
+                <button class="button-gold w-100" type="submit">Simular aprovação do Pix <span aria-hidden="true">→</span></button>
+            </form>
+        </div>
+    </div>
+    <div class="notice pix-note"><strong>Sem movimentação de dinheiro.</strong>
+        Este código usa uma chave fictícia e não deve ser pago em um aplicativo bancário.
+        A confirmação é manual e simulada; o carro continua disponível até a aprovação.</div>
+</section>
+</body>
+</html>

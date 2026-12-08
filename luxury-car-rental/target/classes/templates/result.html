@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR" data-bs-theme="dark">
+<head th:replace="~{fragments/layout/head :: head('Resultado da reserva')}"></head>
+<body>
+<header th:replace="~{fragments/layout/navbar :: navbar}"></header>
+<main class="page-width">
+    <div class="result-shell">
+        <section class="panel result-panel" th:if="${payment != null}" th:with="approved=${payment.status.name() == 'APPROVED'}">
+            <div class="status-icon" th:classappend="${!approved} ? 'failed'" aria-hidden="true" th:text="${approved} ? '✓' : '×'">✓</div>
+            <p class="eyebrow" th:text="${approved} ? 'Sua próxima experiência' : 'Vamos tentar de novo'">Sua experiência</p>
+            <h1 class="result-title" th:text="${approved} ? 'Reserva confirmada.' : 'Pagamento não aprovado.'">Resultado</h1>
+            <p class="subtle" th:if="${approved}">Tudo pronto. O veículo foi marcado como alugado nesta demonstração.</p>
+            <p class="subtle" th:if="${!approved}">O cartão de teste foi recusado ou o veículo deixou de estar disponível antes da confirmação.</p>
+            <div class="result-details">
+                <div class="line-item"><span>Seu veículo</span><span th:text="${car.brand + ' ' + car.model}">Carro</span></div>
+                <div class="line-item"><span>Pagamento</span><span th:text="${methodLabel}">Pix</span></div>
+                <div class="line-item"><span>Identificador</span><span th:text="'#' + ${payment.id}">#1</span></div>
+                <div class="line-item"><span>Status</span><strong th:text="${approved} ? 'Aprovado (simulação)' : 'Recusado (simulação)'">Aprovado</strong></div>
+                <div class="line-item total-line"><span>Total</span><strong th:text="'R$ ' + ${#numbers.formatDecimal(payment.amount, 1, 'POINT', 2, 'COMMA')}">Total</strong></div>
+            </div>
+            <p class="fine-print">Nenhum valor foi cobrado. Este comprovante é demonstrativo.</p>
+            <div class="result-actions">
+                <a th:if="${!approved and car.available}" class="button-gold" th:href="@{/checkout/{id}(id=${car.id})}">Tentar novamente →</a>
+                <a class="button-outline" th:href="@{/}">Voltar à coleção ↗</a>
+            </div>
+        </section>
+        <section class="panel result-panel" th:if="${errorMessage != null}">
+            <div class="status-icon failed" aria-hidden="true">!</div><h1 class="result-title">Não foi possível continuar.</h1>
+            <p class="subtle" th:text="${errorMessage}">Verifique os dados da reserva.</p>
+            <div class="result-actions"><a class="button-gold" th:href="@{/}">Voltar à coleção →</a></div>
+        </section>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout/footer :: footer}"></footer>
+<script th:replace="~{fragments/layout/scripts :: scripts}"></script>
+</body>
+</html>

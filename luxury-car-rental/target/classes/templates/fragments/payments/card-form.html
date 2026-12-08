@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head><title>Pagamento com cartão</title></head>
+<body>
+<section th:fragment="cardForm" id="card-fields" aria-label="Dados do cartão de teste">
+    <div class="field-block">
+        <label for="demoCardToken" class="field-label">Cartão de teste</label>
+        <select id="demoCardToken" name="demoCardToken" class="form-select" aria-describedby="card-help">
+            <option value="demo-approved">•••• 4242 — simular aprovação</option>
+            <option value="demo-declined">•••• 0002 — simular recusa</option>
+        </select>
+        <p id="card-help" class="field-help">O comportamento escolhido vale para crédito e débito.</p>
+    </div>
+    <div class="notice"><strong>Uma experiência de teste completa.</strong><br>
+        Use os cartões fictícios acima. Você não precisa informar número de cartão, validade ou código de segurança.</div>
+</section>
+</body>
+</html>

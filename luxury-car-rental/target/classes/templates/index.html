@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR" data-bs-theme="dark">
+<head th:replace="~{fragments/layout/head :: head('A coleção')}"></head>
+<body>
+<header th:replace="~{fragments/layout/navbar :: navbar}"></header>
+<main class="page-width">
+    <section class="hero" aria-labelledby="hero-title">
+        <div><p class="eyebrow">Para quem vive além do comum</p>
+            <h1 id="hero-title">Extraordinário.<br><em>Em cada quilômetro.</em></h1></div>
+        <div class="hero-copy"><p>Ícones de design, potência e sofisticação. Escolha seu próximo destino. Nós cuidamos da experiência de dirigir.</p>
+            <a class="text-link" href="#collection">ENCONTRE O SEU PRÓXIMO CARRO &nbsp; ↘</a></div>
+    </section>
+    <section id="collection" aria-labelledby="collection-title">
+        <div class="section-heading"><h2 id="collection-title">A nossa coleção</h2><span class="count" th:text="${#lists.size(cars)} + ' disponíveis'">4 disponíveis</span></div>
+        <div class="car-grid" th:if="${!#lists.isEmpty(cars)}">
+            <th:block th:each="car, iteration : ${cars}">
+                <article th:replace="~{fragments/cars/card :: card(${car}, ${iteration.count})}"></article>
+            </th:block>
+        </div>
+        <div class="empty-state" th:if="${#lists.isEmpty(cars)}"><h3 class="panel-title">Todos os ícones estão na estrada.</h3>
+            <p>Nenhum veículo disponível nesta demonstração no momento.</p></div>
+    </section>
+    <section class="how-it-works" id="experience" aria-label="Como funciona">
+        <div class="how-item"><span class="how-number">01</span><span class="how-title">Escolha seu ícone</span><p>Quatro marcas extraordinárias, uma coleção exclusiva.</p></div>
+        <div class="how-item"><span class="how-number">02</span><span class="how-title">Defina sua experiência</span><p>Selecione de uma a trinta diárias no checkout.</p></div>
+        <div class="how-item"><span class="how-number">03</span><span class="how-title">Confirme sua reserva</span><p>Experimente o pagamento com cartão ou Pix.</p></div>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout/footer :: footer}"></footer>
+<script th:replace="~{fragments/layout/scripts :: scripts}"></script>
+</body>
+</html>
